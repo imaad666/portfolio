@@ -221,7 +221,13 @@
       throw new Error(`Failed to load badge manifest: ${response.status}`);
     }
     const manifest = await response.json();
-    return manifest.badges || [];
+    return (manifest.badges || []).map((badge) => ({
+      ...badge,
+      // Manifest stores repo-relative paths; make them root-absolute for the page
+      image: badge.image?.startsWith("/")
+        ? badge.image
+        : `/${badge.image || ""}`,
+    }));
   }
 
   function formatBadgeDate(value) {
@@ -245,8 +251,6 @@
     const focusMeta = document.getElementById("badge-focus-meta");
     const focusVisit = document.getElementById("badge-focus-visit");
     const focusClose = document.getElementById("badge-lightbox-close");
-    const focusPrev = document.getElementById("badge-lightbox-prev");
-    const focusNext = document.getElementById("badge-lightbox-next");
     if (!stack || !fallbackEl) return;
 
     stack.innerHTML = "";
@@ -288,6 +292,9 @@
     let closingFocus = false;
     let shiftingFocus = false;
     let focusSwipeX = null;
+    let focusSwipeY = null;
+    let focusSwipeMoved = false;
+    let focusWheelLock = 0;
     let dragStartX = 0;
     let dragScrollLeft = 0;
     let dragging = false;
@@ -797,24 +804,6 @@
       });
     });
 
-    if (focusClose) {
-      focusClose.addEventListener("click", () => hideFocus());
-    }
-
-    if (focusPrev) {
-      focusPrev.addEventListener("click", (event) => {
-        event.stopPropagation();
-        shiftFocus(-1);
-      });
-    }
-
-    if (focusNext) {
-      focusNext.addEventListener("click", (event) => {
-        event.stopPropagation();
-        shiftFocus(1);
-      });
-    }
-
     if (focusVisit) {
       focusVisit.addEventListener("click", (event) => {
         event.stopPropagation();
@@ -822,29 +811,73 @@
     }
 
     if (focusEl) {
+      // Swipe anywhere in the lightbox (scrim used to swallow these events)
       focusEl.addEventListener("pointerdown", (event) => {
-        if (
-          event.target.closest(
-            "a, .badge-lightbox__nav, .badge-lightbox__scrim"
-          )
-        ) {
+        if (event.target.closest("a")) {
           focusSwipeX = null;
           return;
         }
+        if (event.pointerType === "mouse" && event.button !== 0) return;
         focusSwipeX = event.clientX;
+        focusSwipeY = event.clientY;
+        focusSwipeMoved = false;
+        try {
+          focusEl.setPointerCapture(event.pointerId);
+        } catch {
+          /* older browsers */
+        }
+      });
+
+      focusEl.addEventListener("pointermove", (event) => {
+        if (focusSwipeX == null) return;
+        const dx = event.clientX - focusSwipeX;
+        const dy = event.clientY - focusSwipeY;
+        if (Math.hypot(dx, dy) > 10) focusSwipeMoved = true;
       });
 
       focusEl.addEventListener("pointerup", (event) => {
         if (focusSwipeX == null) return;
         const dx = event.clientX - focusSwipeX;
+        const dy = event.clientY - focusSwipeY;
         focusSwipeX = null;
-        if (Math.abs(dx) < 48) return;
-        shiftFocus(dx < 0 ? 1 : -1);
+        focusSwipeY = null;
+
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+          shiftFocus(dx < 0 ? 1 : -1);
+          return;
+        }
+
+        // Tap on the dimmed backdrop closes; taps on the badge/copy stay put
+        if (
+          !focusSwipeMoved &&
+          (event.target === focusClose ||
+            event.target.classList?.contains("badge-lightbox__scrim"))
+        ) {
+          hideFocus();
+        }
       });
 
       focusEl.addEventListener("pointercancel", () => {
         focusSwipeX = null;
+        focusSwipeY = null;
+        focusSwipeMoved = false;
       });
+
+      focusEl.addEventListener(
+        "wheel",
+        (event) => {
+          if (!focusOpen() || closingFocus || shiftingFocus) return;
+          const now = performance.now();
+          if (now < focusWheelLock) return;
+          const dx = event.deltaX;
+          const dy = event.deltaY;
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          event.preventDefault();
+          focusWheelLock = now + 320;
+          shiftFocus((Math.abs(dx) > Math.abs(dy) ? dx : dy) > 0 ? 1 : -1);
+        },
+        { passive: false }
+      );
     }
 
     document.addEventListener("keydown", (event) => {
