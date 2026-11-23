@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "node server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "sync-badges": "node scripts/fetch-badges.js"
   }
 }
