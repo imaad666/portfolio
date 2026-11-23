@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+/**
+ * Prefetch Credly + Accredible badges into assets/badges/.
+ * Used by .github/workflows/sync-badges.yml and `npm run sync-badges`.
+ */
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
