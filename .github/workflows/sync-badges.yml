@@ -1,3 +1,5 @@
+# Prefetch Credly + Accredible badges into assets/badges/ so the site
+# serves a static manifest instead of hitting live APIs on every visit.
 name: Sync Badges
 
 on:
