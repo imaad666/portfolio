@@ -1,7 +1,17 @@
 {
-  "lastUpdated": "2026-11-20T13:35:59.264Z",
-  "count": 35,
+  "lastUpdated": "2026-12-01T13:59:00.300Z",
+  "count": 36,
   "badges": [
+    {
+      "id": "accredible-7a8f44c8-9fa7-41bf-8f76-bdbd8a258c50",
+      "name": "OpenAI Advanced Codex Practitioner",
+      "issued": "2026-12-01",
+      "url": "https://oaipartnernetwork.credential.net/7a8f44c8-9fa7-41bf-8f76-bdbd8a258c50",
+      "issuer": "OpenAI Partner Network",
+      "source": "accredible",
+      "kind": "badge",
+      "image": "assets/badges/accredible-openai-advanced-codex-practitioner.png"
+    },
     {
       "id": "credly-02d34857-5048-430f-a1e0-d2b21d7ce9e0",
       "name": "Claude Certified Architect - Foundations",
