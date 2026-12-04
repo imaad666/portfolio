@@ -1,7 +1,37 @@
 {
-  "lastUpdated": "2026-12-01T13:59:00.300Z",
-  "count": 36,
+  "lastUpdated": "2026-12-04T12:44:29.056Z",
+  "count": 39,
   "badges": [
+    {
+      "id": "accredible-6302f496-f4da-4f38-9180-56509b014307",
+      "name": "Worksoft Associate Certification",
+      "issued": "2026-12-03",
+      "url": "https://certificates.worksoft.com/6302f496-f4da-4f38-9180-56509b014307",
+      "issuer": "Worksoft",
+      "source": "accredible",
+      "kind": "badge",
+      "image": "assets/badges/accredible-worksoft-associate-certification.png"
+    },
+    {
+      "id": "accredible-858626ec-6596-42fb-9d04-34c71691ef58",
+      "name": "Worksoft with SAP GUI",
+      "issued": "2026-12-03",
+      "url": "https://certificates.worksoft.com/858626ec-6596-42fb-9d04-34c71691ef58",
+      "issuer": "Worksoft",
+      "source": "accredible",
+      "kind": "badge",
+      "image": "assets/badges/accredible-worksoft-with-sap-gui.png"
+    },
+    {
+      "id": "accredible-fd03ae47-b195-4c6b-9e09-20967dc26272",
+      "name": "Worksoft Automation Foundation",
+      "issued": "2026-12-03",
+      "url": "https://certificates.worksoft.com/fd03ae47-b195-4c6b-9e09-20967dc26272",
+      "issuer": "Worksoft",
+      "source": "accredible",
+      "kind": "badge",
+      "image": "assets/badges/accredible-worksoft-automation-foundation.png"
+    },
     {
       "id": "accredible-7a8f44c8-9fa7-41bf-8f76-bdbd8a258c50",
       "name": "OpenAI Advanced Codex Practitioner",
