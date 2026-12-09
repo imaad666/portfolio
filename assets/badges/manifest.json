@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-04T12:44:29.056Z",
-  "count": 39,
+  "lastUpdated": "2026-12-09T23:02:29.470Z",
+  "count": 38,
   "badges": [
     {
       "id": "accredible-6302f496-f4da-4f38-9180-56509b014307",
@@ -41,15 +41,6 @@
       "source": "accredible",
       "kind": "badge",
       "image": "assets/badges/accredible-openai-advanced-codex-practitioner.png"
-    },
-    {
-      "id": "credly-02d34857-5048-430f-a1e0-d2b21d7ce9e0",
-      "name": "Claude Certified Architect - Foundations",
-      "issued": "2026-11-18",
-      "url": "https://www.credly.com/badges/02d34857-5048-430f-a1e0-d2b21d7ce9e0",
-      "issuer": "Anthropic",
-      "source": "credly",
-      "image": "assets/badges/credly-claude-certified-architect-foundations.png"
     },
     {
       "id": "credly-b190a049-5e37-46a0-b049-4dc069287fb5",
