@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T23:02:29.470Z",
+  "lastUpdated": "2026-12-18T20:17:07.261Z",
   "count": 38,
   "badges": [
     {
@@ -63,13 +63,13 @@
     },
     {
       "id": "accredible-3ca28234-c3e3-4f33-89f4-bb6eab75913e",
-      "name": "OpenAI Cyber Deployment Practitioner",
+      "name": "OpenAI Cyber Architect Practitioner",
       "issued": "2026-11-16",
       "url": "https://oaipartnernetwork.credential.net/3ca28234-c3e3-4f33-89f4-bb6eab75913e",
       "issuer": "OpenAI Partner Network",
       "source": "accredible",
       "kind": "badge",
-      "image": "assets/badges/accredible-openai-cyber-deployment-practitioner.png"
+      "image": "assets/badges/accredible-openai-cyber-architect-practitioner.png"
     },
     {
       "id": "accredible-7ae7c17b-cbfe-4dac-bf91-3d42633bcadf",
