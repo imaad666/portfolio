@@ -1,6 +1,7 @@
 (function () {
   const LOGIN = "imaad666";
 
+  // Portfolio desk UI: heatmap, badges, and project strips
   // Independent auto-advance for each strip (not synced)
   function createAutoAdvance(period) {
     let timerId = null;
