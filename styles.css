@@ -41,7 +41,7 @@ body {
     min-height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
-    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", sans-serif;
     font-weight: 400;
     font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.86rem);
     line-height: 1.4;
@@ -234,7 +234,7 @@ body:not(.badge-lightbox-active) .sheet {
 }
 
 .identity__name {
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Newsreader", Georgia, serif;
     font-optical-sizing: auto;
     font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.7rem);
     font-weight: 600;
@@ -317,7 +317,7 @@ a:focus-visible {
     font-size: 0.82em;
     font-weight: 400;
     font-style: italic;
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Newsreader", Georgia, serif;
     color: var(--muted);
     letter-spacing: 0.01em;
 }
@@ -342,7 +342,7 @@ a:focus-visible {
 
 .job__title {
     margin-top: 0.2rem;
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Newsreader", Georgia, serif;
     font-size: 1.15em;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -374,7 +374,7 @@ a:focus-visible {
 }
 
 .proof__title {
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Newsreader", Georgia, serif;
     font-size: 1.05em;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -678,7 +678,7 @@ a:focus-visible {
 }
 
 .badge-lightbox__name {
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Newsreader", Georgia, serif;
     font-size: clamp(1.15rem, 1rem + 1.4vw, 1.55rem);
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -843,7 +843,7 @@ a:focus-visible {
     height: 2.1rem;
     border: 1px solid rgba(20, 24, 22, 0.22);
     border-radius: 0.25rem;
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Newsreader", Georgia, serif;
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--ink-soft);
@@ -852,7 +852,7 @@ a:focus-visible {
 }
 
 .photo-mark__name {
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Newsreader", Georgia, serif;
     font-size: 0.95em;
     font-weight: 500;
     text-decoration: underline;
