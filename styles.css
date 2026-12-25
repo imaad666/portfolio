@@ -1,4 +1,4 @@
-/* Desk portfolio — rows, textured stage, single viewport */
+/* Desk portfolio — rows, textured stage, scrollable into footer */
 
 :root {
     /* Neutral stone paper — sage greens were reading too green on Windows Chrome */
@@ -34,35 +34,68 @@
 
 html {
     height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
-    height: 100%;
+    height: auto;
     min-height: 100dvh;
-    max-height: 100dvh;
-    overflow: hidden;
+    max-height: none;
+    overflow-x: hidden;
+    overflow-y: auto;
     font-family: "Source Sans 3", "Segoe UI", sans-serif;
     font-weight: 400;
     font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.86rem);
     line-height: 1.4;
     color: var(--ink);
-    background: var(--paper-deep);
+    background: #050505;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 
-body.badge-lightbox-active .sheet {
+body.badge-lightbox-active {
+    overflow: hidden;
+}
+
+body.badge-lightbox-active .desk {
     filter: blur(1.5px) saturate(0.98);
     transition: filter 0.55s ease;
 }
 
-body:not(.badge-lightbox-active) .sheet {
+body:not(.badge-lightbox-active) .desk {
     transition: filter 0.55s ease;
+}
+
+/* —— Desk (paper stage + sheet as one scroll unit) —— */
+.desk {
+    position: relative;
+    z-index: 1;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--paper-deep);
+}
+
+/* Soft seam into the B&W footer — grainy desk fades to charcoal */
+.desk::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    height: clamp(2.5rem, 6vh, 4.5rem);
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(28, 27, 24, 0.18) 45%,
+        rgba(5, 5, 5, 0.72) 100%
+    );
 }
 
 /* —— Atmosphere (awwwards-ish texture) —— */
 .stage {
-    position: fixed;
+    position: absolute;
     inset: 0;
     z-index: 0;
     pointer-events: none;
@@ -712,8 +745,12 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body.badge-lightbox-active .sheet,
-    body:not(.badge-lightbox-active) .sheet,
+    html {
+        scroll-behavior: auto;
+    }
+
+    body.badge-lightbox-active .desk,
+    body:not(.badge-lightbox-active) .desk,
     .badge-lightbox__scrim,
     .badge-lightbox__stage,
     .badge-lightbox__copy,
@@ -888,21 +925,17 @@ a:focus-visible {
         --coverflow-h: 4.75rem;
     }
 
-    html,
-    body {
-        height: 100%;
-        min-height: 100dvh;
-        max-height: 100dvh;
-        overflow: hidden;
-    }
-
     body {
         font-size: 0.74rem;
     }
 
-    .sheet {
+    .desk {
         height: 100dvh;
-        max-height: 100dvh;
+    }
+
+    .sheet {
+        height: 100%;
+        max-height: 100%;
         align-items: stretch;
         /* Extra air under the top edge */
         padding-top: max(1.45rem, env(safe-area-inset-top, 0px) + 0.85rem);
