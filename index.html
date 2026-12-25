@@ -54,20 +54,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Source+Sans+3:ital,wght@0,400;0,500;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Source+Sans+3:ital,wght@0,400;0,500;1,400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=72">
+    <link rel="stylesheet" href="styles.css?v=73">
+    <link rel="stylesheet" href="imaad-footer.css?v=1">
 </head>
 
 <body>
-    <div class="stage" aria-hidden="true">
-        <div class="stage__wash"></div>
-        <div class="stage__mesh"></div>
-        <div class="stage__grain"></div>
-        <div class="stage__vignette"></div>
-    </div>
+    <div class="desk">
+        <div class="stage" aria-hidden="true">
+            <div class="stage__wash"></div>
+            <div class="stage__mesh"></div>
+            <div class="stage__grain"></div>
+            <div class="stage__vignette"></div>
+        </div>
 
-    <main class="sheet">
+        <main class="sheet">
         <div class="stack">
             <!-- Row 1: name + work -->
             <div class="row row--top">
@@ -323,7 +325,20 @@
                 </div>
             </section>
         </div>
-    </main>
+        </main>
+    </div>
+
+    <footer class="imaad-footer" data-imaad-footer aria-label="Portfolio footer">
+        <div class="imaad-footer__mark" data-imaad-mark tabindex="0" role="img"
+            aria-label="imaad. Move your pointer or touch to light up the letters and stir them. With keyboard focus, use the left and right arrows to move across the letters.">
+            <span class="imaad-footer__fallback" data-imaad-fallback aria-hidden="true">imaad</span>
+        </div>
+        <nav class="imaad-footer__links" aria-label="Footer links">
+            <a href="https://github.com/imaad666" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/imaadwani/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://x.com/thenotoriousimi" target="_blank" rel="noopener noreferrer">X</a>
+        </nav>
+    </footer>
 
     <div class="badge-lightbox" id="badge-lightbox" hidden>
         <button type="button" class="badge-lightbox__scrim" id="badge-lightbox-close" aria-label="Close badge"></button>
@@ -338,7 +353,8 @@
         </div>
     </div>
 
-    <script src="script.js?v=71" defer></script>
+    <script src="script.js?v=73" defer></script>
+    <script src="imaad-footer.js?v=1" defer></script>
 </body>
 
 </html>
