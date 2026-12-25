@@ -56,13 +56,14 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=71">
+    <link rel="stylesheet" href="styles.css?v=72">
 </head>
 
 <body>
     <div class="stage" aria-hidden="true">
         <div class="stage__wash"></div>
         <div class="stage__mesh"></div>
+        <div class="stage__halftone"></div>
         <div class="stage__grain"></div>
         <div class="stage__vignette"></div>
     </div>
@@ -72,8 +73,10 @@
             <!-- Row 1: name + work -->
             <div class="row row--top">
                 <header class="tile tile--identity">
-                    <img class="identity__photo" src="assets/profile.jpg?v=6" alt="Imaad Bin Irshad" width="96"
-                        height="96" fetchpriority="high">
+                    <span class="identity__print">
+                        <img class="identity__photo" src="assets/profile.jpg?v=6" alt="Imaad Bin Irshad" width="96"
+                            height="96" fetchpriority="high">
+                    </span>
                     <div class="identity__copy">
                         <h1 class="identity__name">Imaad Bin Irshad</h1>
                         <p class="identity__links" aria-label="Social links">
