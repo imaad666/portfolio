@@ -84,21 +84,33 @@ body:not(.badge-lightbox-active) .sheet {
 .stage__mesh {
     position: absolute;
     inset: 0;
-    opacity: 0.36;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0 0.088 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 200px 200px;
+    opacity: 0.42;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0 0.088 0 0 0 0.62 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
     mix-blend-mode: multiply;
-    mask-image: radial-gradient(ellipse 78% 68% at 50% 42%, #000 20%, transparent 85%);
+    mask-image: radial-gradient(ellipse 82% 72% at 50% 42%, #000 18%, transparent 88%);
+}
+
+/* Comic print screen — faint dot grid over the paper */
+.stage__halftone {
+    position: absolute;
+    inset: 0;
+    opacity: 0.28;
+    mix-blend-mode: multiply;
+    background-image:
+        radial-gradient(circle, rgba(22, 22, 20, 0.62) 0.75px, transparent 0.9px);
+    background-size: 4.2px 4.2px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 44%, #000 34%, transparent 94%);
 }
 
 .stage__grain {
     position: absolute;
     inset: -4%;
-    opacity: 0.32;
+    opacity: 0.56;
     mix-blend-mode: multiply;
     background-image: url("assets/grain.png?v=1");
-    background-size: 64px 64px;
-    animation: grain-shift 8s steps(2) infinite;
+    background-size: 52px 52px;
+    animation: grain-shift 6s steps(3) infinite;
 }
 
 .stage__vignette {
@@ -196,6 +208,17 @@ body:not(.badge-lightbox-active) .sheet {
     }
 }
 
+@media (max-width: 720px) {
+    .stage__halftone {
+        opacity: 0.22;
+        background-size: 3.8px 3.8px;
+    }
+
+    .stage__grain {
+        opacity: 0.5;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .stage__wash,
     .stage__grain,
@@ -224,13 +247,46 @@ body:not(.badge-lightbox-active) .sheet {
     gap: 0.85rem;
 }
 
-.identity__photo {
+.identity__print {
+    position: relative;
+    display: block;
     width: clamp(3.4rem, 7vw, 4.5rem);
     height: clamp(3.4rem, 7vw, 4.5rem);
-    object-fit: cover;
-    border-radius: 0.35rem;
-    filter: grayscale(1) contrast(1.06);
     flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 0.28rem;
+}
+
+.identity__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    filter: grayscale(1) contrast(1.22) brightness(1.02);
+}
+
+.identity__print::before,
+.identity__print::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+.identity__print::before {
+    opacity: 0.42;
+    mix-blend-mode: overlay;
+    background-image:
+        radial-gradient(circle, rgba(12, 12, 11, 0.85) 0.65px, transparent 0.8px);
+    background-size: 3.2px 3.2px;
+}
+
+.identity__print::after {
+    opacity: 0.38;
+    mix-blend-mode: multiply;
+    background-image: url("assets/grain.png?v=1");
+    background-size: 48px 48px;
 }
 
 .identity__name {
